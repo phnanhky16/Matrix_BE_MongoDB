@@ -1,13 +1,19 @@
 package com.phnanhky.matrix.entity;
 
-import jakarta.persistence.*;
-import lombok.*;
-import org.hibernate.annotations.CreationTimestamp;
-import org.hibernate.annotations.UpdateTimestamp;
-
 import java.time.LocalDateTime;
 
-@Entity
+import org.springframework.data.annotation.CreatedDate;
+import org.springframework.data.annotation.Id;
+import org.springframework.data.annotation.LastModifiedDate;
+import org.springframework.data.mongodb.core.mapping.Document;
+
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+@Document(collection = "exam_results")
 @Getter
 @Setter
 @NoArgsConstructor
@@ -16,41 +22,24 @@ import java.time.LocalDateTime;
 public class ExamResult {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer resultId;
+    private String resultId;
 
-    @OneToOne
-    @JoinColumn(name = "session_id", nullable = false, unique = true)
-    private ExamSession examSession;
+    private String sessionId;  // Reference to ExamSession
+    private String studentId;  // Reference to Student
+    private String examId;     // Reference to Exam
 
-    @ManyToOne
-    @JoinColumn(name = "student_id", nullable = false)
-    private Student student;
-
-    @ManyToOne
-    @JoinColumn(name = "exam_id", nullable = false)
-    private Exam exam;
-
-    private Double score; // Điểm đạt được
-
-    private Double percentage; // Phần trăm
-
+    private Double score;
+    private Double percentage;
     private Integer totalQuestions;
-
     private Integer correctAnswers;
-
     private Integer wrongAnswers;
-
     private Integer unansweredQuestions;
+    private Boolean passed;
+    private String feedback;
 
-    private Boolean passed; // Đã đạt hay chưa
-
-    @Column(columnDefinition = "TEXT")
-    private String feedback; // Nhận xét
-
-    @CreationTimestamp
+    @CreatedDate
     private LocalDateTime createdAt;
 
-    @UpdateTimestamp
+    @LastModifiedDate
     private LocalDateTime updatedAt;
 }

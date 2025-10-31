@@ -30,7 +30,7 @@ public class TeacherServiceImpl implements TeacherService {
     }
 
     @Override
-    public Optional<TeacherResponse> getTeacherById(Integer id) {
+    public Optional<TeacherResponse> getTeacherById(String id) {
         return teacherRepository.findById(id)
                 .map(teacherMapper::toResponse);
     }
@@ -68,7 +68,7 @@ public class TeacherServiceImpl implements TeacherService {
     }
 
     @Override
-    public TeacherResponse updateTeacher(Integer id, TeacherRequest request) {
+    public TeacherResponse updateTeacher(String id, TeacherRequest request) {
         return teacherRepository.findById(id)
                 .map(existing -> {
                     teacherMapper.updateEntityFromRequest(request, existing);
@@ -98,7 +98,7 @@ public class TeacherServiceImpl implements TeacherService {
     }
 
     @Override
-    public void deleteTeacher(Integer id) {
+    public void deleteTeacher(String id) {
         teacherRepository.deleteById(id);
     }
 }

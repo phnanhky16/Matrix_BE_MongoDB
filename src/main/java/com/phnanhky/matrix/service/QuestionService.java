@@ -8,12 +8,12 @@ import java.util.Optional;
 
 public interface QuestionService {
     List<QuestionResponse> getAllQuestions();
-    Optional<QuestionResponse> getQuestionById(Integer id);
-    List<QuestionResponse> getQuestionsByLessonId(Integer lessonId);
-    List<QuestionResponse> getQuestionsByLevelId(Integer levelId);
-    List<QuestionResponse> getQuestionsByQuestionTypeId(Integer questionTypeId);
+    Optional<QuestionResponse> getQuestionById(String id);
+    List<QuestionResponse> getQuestionsByLessonId(String lessonId);
+    List<QuestionResponse> getQuestionsByLevelId(String levelId);
+    List<QuestionResponse> getQuestionsByQuestionTypeId(String questionTypeId);
     QuestionResponse createQuestion(QuestionRequest request);
-    QuestionResponse updateQuestion(Integer id, QuestionRequest request);
-    void deleteQuestion(Integer id);
+    QuestionResponse updateQuestion(String id, QuestionRequest request);
+    void deleteQuestion(String id);
     List<QuestionResponse> searchQuestionsByText(String text);
 }

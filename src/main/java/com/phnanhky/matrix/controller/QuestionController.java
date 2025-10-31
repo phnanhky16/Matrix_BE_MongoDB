@@ -23,24 +23,24 @@ public class QuestionController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<QuestionResponse> getQuestionById(@PathVariable Integer id) {
+    public ResponseEntity<QuestionResponse> getQuestionById(@PathVariable String id) {
         return questionService.getQuestionById(id)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
 
     @GetMapping("/lesson/{lessonId}")
-    public ResponseEntity<List<QuestionResponse>> getQuestionsByLessonId(@PathVariable Integer lessonId) {
+    public ResponseEntity<List<QuestionResponse>> getQuestionsByLessonId(@PathVariable String lessonId) {
         return ResponseEntity.ok(questionService.getQuestionsByLessonId(lessonId));
     }
 
     @GetMapping("/level/{levelId}")
-    public ResponseEntity<List<QuestionResponse>> getQuestionsByLevelId(@PathVariable Integer levelId) {
+    public ResponseEntity<List<QuestionResponse>> getQuestionsByLevelId(@PathVariable String levelId) {
         return ResponseEntity.ok(questionService.getQuestionsByLevelId(levelId));
     }
 
     @GetMapping("/type/{questionTypeId}")
-    public ResponseEntity<List<QuestionResponse>> getQuestionsByQuestionTypeId(@PathVariable Integer questionTypeId) {
+    public ResponseEntity<List<QuestionResponse>> getQuestionsByQuestionTypeId(@PathVariable String questionTypeId) {
         return ResponseEntity.ok(questionService.getQuestionsByQuestionTypeId(questionTypeId));
     }
 
@@ -56,7 +56,7 @@ public class QuestionController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<QuestionResponse> updateQuestion(@PathVariable Integer id, @RequestBody QuestionRequest request) {
+    public ResponseEntity<QuestionResponse> updateQuestion(@PathVariable String id, @RequestBody QuestionRequest request) {
         try {
             return ResponseEntity.ok(questionService.updateQuestion(id, request));
         } catch (RuntimeException e) {
@@ -65,7 +65,7 @@ public class QuestionController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteQuestion(@PathVariable Integer id) {
+    public ResponseEntity<Void> deleteQuestion(@PathVariable String id) {
         questionService.deleteQuestion(id);
         return ResponseEntity.noContent().build();
     }

@@ -8,12 +8,12 @@ import java.util.Optional;
 
 public interface TeacherService {
     List<TeacherResponse> getAllTeachers();
-    Optional<TeacherResponse> getTeacherById(Integer id);
+    Optional<TeacherResponse> getTeacherById(String id);
     Optional<TeacherResponse> getTeacherByEmail(String email);
     List<TeacherResponse> getTeachersByStatus(String status);
     TeacherResponse getMyInfo(String email);
     TeacherResponse createTeacher(TeacherRequest request);
-    TeacherResponse updateTeacher(Integer id, TeacherRequest request);
+    TeacherResponse updateTeacher(String id, TeacherRequest request);
     TeacherResponse updateMyInfo(String email, TeacherRequest request);
-    void deleteTeacher(Integer id);
+    void deleteTeacher(String id);
 }

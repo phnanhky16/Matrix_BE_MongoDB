@@ -23,7 +23,7 @@ public class OptionController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<OptionResponse> getOptionById(@PathVariable Integer id) {
+    public ResponseEntity<OptionResponse> getOptionById(@PathVariable String id) {
         return optionService.getOptionById(id)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
@@ -36,7 +36,7 @@ public class OptionController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<OptionResponse> updateOption(@PathVariable Integer id, @RequestBody OptionRequest request) {
+    public ResponseEntity<OptionResponse> updateOption(@PathVariable String id, @RequestBody OptionRequest request) {
         try {
             return ResponseEntity.ok(optionService.updateOption(id, request));
         } catch (RuntimeException e) {
@@ -45,7 +45,7 @@ public class OptionController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteOption(@PathVariable Integer id) {
+    public ResponseEntity<Void> deleteOption(@PathVariable String id) {
         optionService.deleteOption(id);
         return ResponseEntity.noContent().build();
     }

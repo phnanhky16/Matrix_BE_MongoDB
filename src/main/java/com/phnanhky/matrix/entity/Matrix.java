@@ -1,13 +1,19 @@
 package com.phnanhky.matrix.entity;
 
-import jakarta.persistence.*;
-import lombok.*;
-import org.hibernate.annotations.CreationTimestamp;
-import org.hibernate.annotations.UpdateTimestamp;
 import java.time.LocalDateTime;
-import java.util.List;
 
-@Entity
+import org.springframework.data.annotation.CreatedDate;
+import org.springframework.data.annotation.Id;
+import org.springframework.data.annotation.LastModifiedDate;
+import org.springframework.data.mongodb.core.mapping.Document;
+
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+@Document(collection = "matrices")
 @Getter
 @Setter
 @NoArgsConstructor
@@ -16,20 +22,17 @@ import java.util.List;
 public class Matrix {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer matrixId;
+    private String matrixId;
 
-    @ManyToOne
-    @JoinColumn(name = "exam_id")
-    private Exam exam;
+    private String examId;  // Reference to Exam
 
     private String matrixName;
     private String description;
     private Integer totalQuestions;
 
-    @CreationTimestamp
+    @CreatedDate
     private LocalDateTime createdAt;
 
-    @UpdateTimestamp
+    @LastModifiedDate
     private LocalDateTime updatedAt;
 }

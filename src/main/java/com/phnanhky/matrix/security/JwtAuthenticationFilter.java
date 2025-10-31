@@ -42,7 +42,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         if (email != null && SecurityContextHolder.getContext().getAuthentication() == null) {
             if (jwtTokenUtil.validateToken(jwt, email)) {
                 String role = jwtTokenUtil.extractRole(jwt);
-                Integer userId = jwtTokenUtil.extractUserId(jwt);
+                String userId = jwtTokenUtil.extractUserId(jwt);
 
                 UsernamePasswordAuthenticationToken authenticationToken = new UsernamePasswordAuthenticationToken(
                         email, null, Collections.singletonList(new SimpleGrantedAuthority("ROLE_" + role)));

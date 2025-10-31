@@ -1,12 +1,18 @@
 package com.phnanhky.matrix.entity;
 
-import jakarta.persistence.*;
-import lombok.*;
-import org.hibernate.annotations.CreationTimestamp;
-
 import java.time.LocalDateTime;
 
-@Entity
+import org.springframework.data.annotation.CreatedDate;
+import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.mapping.Document;
+
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+@Document(collection = "exam_sessions")
 @Getter
 @Setter
 @NoArgsConstructor
@@ -15,28 +21,18 @@ import java.time.LocalDateTime;
 public class ExamSession {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer sessionId;
+    private String sessionId;
 
-    @ManyToOne
-    @JoinColumn(name = "student_id", nullable = false)
-    private Student student;
+    private String studentId;  // Reference to Student
+    private String examId;     // Reference to Exam
+    private String matrixId;   // Reference to Matrix
 
-    @ManyToOne
-    @JoinColumn(name = "exam_id", nullable = false)
-    private Exam exam;
-
-    @ManyToOne
-    @JoinColumn(name = "matrix_id", nullable = false)
-    private Matrix matrix;
-
-    @CreationTimestamp
+    @CreatedDate
     private LocalDateTime startTime;
 
     private LocalDateTime endTime;
 
-    @Enumerated(EnumType.STRING)
-    private SessionStatus status; // IN_PROGRESS, COMPLETED, SUBMITTED
+    private SessionStatus status;
 
     private Integer timeSpent; // in seconds
 

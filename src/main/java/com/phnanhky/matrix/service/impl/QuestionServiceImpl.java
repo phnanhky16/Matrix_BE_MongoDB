@@ -4,10 +4,7 @@ import com.phnanhky.matrix.dto.question.QuestionRequest;
 import com.phnanhky.matrix.dto.question.QuestionResponse;
 import com.phnanhky.matrix.entity.Question;
 import com.phnanhky.matrix.mapper.QuestionMapper;
-import com.phnanhky.matrix.repository.LessonRepository;
-import com.phnanhky.matrix.repository.LevelRepository;
 import com.phnanhky.matrix.repository.QuestionRepository;
-import com.phnanhky.matrix.repository.QuestionTypeRepository;
 import com.phnanhky.matrix.service.QuestionService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -21,9 +18,6 @@ import java.util.stream.Collectors;
 public class QuestionServiceImpl implements QuestionService {
 
     private final QuestionRepository questionRepository;
-    private final LessonRepository lessonRepository;
-    private final QuestionTypeRepository questionTypeRepository;
-    private final LevelRepository levelRepository;
     private final QuestionMapper questionMapper;
 
     @Override
@@ -34,28 +28,28 @@ public class QuestionServiceImpl implements QuestionService {
     }
 
     @Override
-    public Optional<QuestionResponse> getQuestionById(Integer id) {
+    public Optional<QuestionResponse> getQuestionById(String id) {
         return questionRepository.findById(id)
                 .map(questionMapper::toResponse);
     }
 
     @Override
-    public List<QuestionResponse> getQuestionsByLessonId(Integer lessonId) {
-        return questionRepository.findByLessonLessonId(lessonId).stream()
+    public List<QuestionResponse> getQuestionsByLessonId(String lessonId) {
+        return questionRepository.findByLessonId(lessonId).stream()
                 .map(questionMapper::toResponse)
                 .collect(Collectors.toList());
     }
 
     @Override
-    public List<QuestionResponse> getQuestionsByLevelId(Integer levelId) {
-        return questionRepository.findByLevelLevelId(levelId).stream()
+    public List<QuestionResponse> getQuestionsByLevelId(String levelId) {
+        return questionRepository.findByLevelId(levelId).stream()
                 .map(questionMapper::toResponse)
                 .collect(Collectors.toList());
     }
 
     @Override
-    public List<QuestionResponse> getQuestionsByQuestionTypeId(Integer questionTypeId) {
-        return questionRepository.findByQuestionTypeQuestionTypeId(questionTypeId).stream()
+    public List<QuestionResponse> getQuestionsByQuestionTypeId(String questionTypeId) {
+        return questionRepository.findByQuestionTypeId(questionTypeId).stream()
                 .map(questionMapper::toResponse)
                 .collect(Collectors.toList());
     }
@@ -70,41 +64,17 @@ public class QuestionServiceImpl implements QuestionService {
     @Override
     public QuestionResponse createQuestion(QuestionRequest request) {
         Question question = questionMapper.toEntity(request);
-        // Load relationships
-        if (request.getLessonId() != null) {
-            lessonRepository.findById(request.getLessonId())
-                    .ifPresent(question::setLesson);
-        }
-        if (request.getQuestionTypeId() != null) {
-            questionTypeRepository.findById(request.getQuestionTypeId())
-                    .ifPresent(question::setQuestionType);
-        }
-        if (request.getLevelId() != null) {
-            levelRepository.findById(request.getLevelId())
-                    .ifPresent(question::setLevel);
-        }
+        // lessonId, questionTypeId, levelId are already set by mapper
         Question saved = questionRepository.save(question);
         return questionMapper.toResponse(saved);
     }
 
     @Override
-    public QuestionResponse updateQuestion(Integer id, QuestionRequest request) {
+    public QuestionResponse updateQuestion(String id, QuestionRequest request) {
         return questionRepository.findById(id)
                 .map(existing -> {
                     questionMapper.updateEntityFromRequest(request, existing);
-                    // Load relationships
-                    if (request.getLessonId() != null) {
-                        lessonRepository.findById(request.getLessonId())
-                                .ifPresent(existing::setLesson);
-                    }
-                    if (request.getQuestionTypeId() != null) {
-                        questionTypeRepository.findById(request.getQuestionTypeId())
-                                .ifPresent(existing::setQuestionType);
-                    }
-                    if (request.getLevelId() != null) {
-                        levelRepository.findById(request.getLevelId())
-                                .ifPresent(existing::setLevel);
-                    }
+                    // IDs are updated by mapper
                     Question saved = questionRepository.save(existing);
                     return questionMapper.toResponse(saved);
                 })
@@ -112,7 +82,7 @@ public class QuestionServiceImpl implements QuestionService {
     }
 
     @Override
-    public void deleteQuestion(Integer id) {
+    public void deleteQuestion(String id) {
         questionRepository.deleteById(id);
     }
 }

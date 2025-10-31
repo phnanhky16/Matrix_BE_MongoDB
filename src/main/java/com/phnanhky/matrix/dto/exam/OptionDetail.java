@@ -10,7 +10,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class OptionDetail {
-    private Integer optionId;
+    private String optionId;
     private String optionText;
     private Boolean isCorrect;
     private Integer optionOrder;

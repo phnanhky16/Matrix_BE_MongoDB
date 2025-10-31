@@ -25,7 +25,7 @@ public class ExamResultController {
 
     @GetMapping("/{resultId}")
     public ResponseEntity<ExamResultResponse> getResultById(
-            @PathVariable Integer resultId,
+            @PathVariable String resultId,
             Authentication authentication) {
         String studentEmail = authentication.getName();
         ExamResultResponse response = examResultService.getResultById(resultId, studentEmail);
@@ -34,7 +34,7 @@ public class ExamResultController {
 
     @GetMapping("/session/{sessionId}")
     public ResponseEntity<ExamResultResponse> getResultBySessionId(
-            @PathVariable Integer sessionId,
+            @PathVariable String sessionId,
             Authentication authentication) {
         String studentEmail = authentication.getName();
         ExamResultResponse response = examResultService.getResultBySessionId(sessionId, studentEmail);

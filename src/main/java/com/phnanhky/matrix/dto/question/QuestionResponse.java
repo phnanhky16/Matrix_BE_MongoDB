@@ -12,12 +12,12 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 @AllArgsConstructor
 public class QuestionResponse {
-    private Integer questionId;
-    private Integer lessonId;
+    private String questionId;
+    private String lessonId;
     private String lessonTitle;
-    private Integer questionTypeId;
+    private String questionTypeId;
     private String questionTypeName;
-    private Integer levelId;
+    private String levelId;
     private String levelName;
     private String questionText;
     private String correctAnswer;

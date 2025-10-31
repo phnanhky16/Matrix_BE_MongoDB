@@ -12,7 +12,7 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 @AllArgsConstructor
 public class SubjectResponse {
-    private Integer subjectId;
+    private String subjectId;
     private String subjectName;
     private String subjectCode;
     private LocalDateTime createdAt;

@@ -10,6 +10,6 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class StartExamRequest {
-    private Integer examId;
-    private Integer matrixId;
+    private String examId;
+    private String matrixId;
 }

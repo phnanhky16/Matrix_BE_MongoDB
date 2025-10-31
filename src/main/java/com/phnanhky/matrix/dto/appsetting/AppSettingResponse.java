@@ -12,7 +12,7 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 @AllArgsConstructor
 public class AppSettingResponse {
-    private Integer settingId;
+    private String settingId;
     private String settingName;
     private String settingValue;
     private String description;

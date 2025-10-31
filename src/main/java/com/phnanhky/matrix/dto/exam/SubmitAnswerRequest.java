@@ -10,8 +10,8 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class SubmitAnswerRequest {
-    private Integer sessionId;
-    private Integer questionId;
-    private Integer selectedOptionId; // For multiple choice
+    private String sessionId;
+    private String questionId;
+    private String selectedOptionId; // For multiple choice
     private String textAnswer; // For essay/fill-in-blank
 }

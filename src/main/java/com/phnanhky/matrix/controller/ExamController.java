@@ -23,7 +23,7 @@ public class ExamController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<ExamResponse> getExamById(@PathVariable Integer id) {
+    public ResponseEntity<ExamResponse> getExamById(@PathVariable String id) {
         return examService.getExamById(id)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
@@ -46,7 +46,7 @@ public class ExamController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<ExamResponse> updateExam(@PathVariable Integer id, @RequestBody ExamRequest request) {
+    public ResponseEntity<ExamResponse> updateExam(@PathVariable String id, @RequestBody ExamRequest request) {
         try {
             return ResponseEntity.ok(examService.updateExam(id, request));
         } catch (RuntimeException e) {
@@ -55,7 +55,7 @@ public class ExamController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteExam(@PathVariable Integer id) {
+    public ResponseEntity<Void> deleteExam(@PathVariable String id) {
         examService.deleteExam(id);
         return ResponseEntity.noContent().build();
     }

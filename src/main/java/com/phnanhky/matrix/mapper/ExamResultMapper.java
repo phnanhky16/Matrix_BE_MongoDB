@@ -8,12 +8,12 @@ import org.mapstruct.Mapping;
 @Mapper(componentModel = "spring")
 public interface ExamResultMapper {
     
-    @Mapping(source = "examSession.sessionId", target = "sessionId")
-    @Mapping(source = "student.studentId", target = "studentId")
-    @Mapping(target = "studentName", expression = "java(examResult.getStudent().getFirstName() + \" \" + examResult.getStudent().getLastName())")
-    @Mapping(source = "exam.examId", target = "examId")
-    @Mapping(source = "exam.examName", target = "examName")
-    @Mapping(source = "examSession.timeSpent", target = "timeSpent")
+    @Mapping(target = "sessionId", ignore = true)
+    @Mapping(target = "studentId", ignore = true)
+    @Mapping(target = "studentName", ignore = true)
+    @Mapping(target = "examId", ignore = true)
+    @Mapping(target = "examName", ignore = true)
+    @Mapping(target = "timeSpent", ignore = true)
     @Mapping(source = "createdAt", target = "completedAt")
     @Mapping(target = "questionResults", ignore = true)
     ExamResultResponse toResponse(ExamResult examResult);

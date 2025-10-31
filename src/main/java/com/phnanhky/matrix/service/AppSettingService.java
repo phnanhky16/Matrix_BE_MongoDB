@@ -8,9 +8,9 @@ import java.util.Optional;
 
 public interface AppSettingService {
     List<AppSettingResponse> getAllSettings();
-    Optional<AppSettingResponse> getSettingById(Integer id);
+    Optional<AppSettingResponse> getSettingById(String id);
     Optional<AppSettingResponse> getSettingByName(String name);
     AppSettingResponse createSetting(AppSettingRequest request);
-    AppSettingResponse updateSetting(Integer id, AppSettingRequest request);
-    void deleteSetting(Integer id);
+    AppSettingResponse updateSetting(String id, AppSettingRequest request);
+    void deleteSetting(String id);
 }

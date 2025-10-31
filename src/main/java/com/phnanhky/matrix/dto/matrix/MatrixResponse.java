@@ -12,8 +12,8 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 @AllArgsConstructor
 public class MatrixResponse {
-    private Integer matrixId;
-    private Integer examId;
+    private String matrixId;
+    private String examId;
     private String examName;
     private String matrixName;
     private String description;

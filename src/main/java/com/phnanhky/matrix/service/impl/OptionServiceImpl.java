@@ -28,7 +28,7 @@ public class OptionServiceImpl implements OptionService {
     }
 
     @Override
-    public Optional<OptionResponse> getOptionById(Integer id) {
+    public Optional<OptionResponse> getOptionById(String id) {
         return optionRepository.findById(id)
                 .map(optionMapper::toResponse);
     }
@@ -41,7 +41,7 @@ public class OptionServiceImpl implements OptionService {
     }
 
     @Override
-    public OptionResponse updateOption(Integer id, OptionRequest request) {
+    public OptionResponse updateOption(String id, OptionRequest request) {
         return optionRepository.findById(id)
                 .map(existing -> {
                     optionMapper.updateEntityFromRequest(request, existing);
@@ -52,7 +52,7 @@ public class OptionServiceImpl implements OptionService {
     }
 
     @Override
-    public void deleteOption(Integer id) {
+    public void deleteOption(String id) {
         optionRepository.deleteById(id);
     }
 }

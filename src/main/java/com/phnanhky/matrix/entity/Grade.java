@@ -1,13 +1,19 @@
 package com.phnanhky.matrix.entity;
 
-import jakarta.persistence.*;
-import lombok.*;
-import org.hibernate.annotations.CreationTimestamp;
-import org.hibernate.annotations.UpdateTimestamp;
 import java.time.LocalDateTime;
-import java.util.List;
 
-@Entity
+import org.springframework.data.annotation.CreatedDate;
+import org.springframework.data.annotation.Id;
+import org.springframework.data.annotation.LastModifiedDate;
+import org.springframework.data.mongodb.core.mapping.Document;
+
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+@Document(collection = "grades")
 @Getter
 @Setter
 @NoArgsConstructor
@@ -16,23 +22,17 @@ import java.util.List;
 public class Grade {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer gradeId;
+    private String gradeId;
 
-    @ManyToOne
-    @JoinColumn(name = "subject_id", nullable = false)
-    private Subject subject;
+    private String subjectId;  // Reference to Subject
 
     private String gradeLevel;
     private String gradeName;
     private String description;
 
-    @CreationTimestamp
+    @CreatedDate
     private LocalDateTime createdAt;
 
-    @UpdateTimestamp
+    @LastModifiedDate
     private LocalDateTime updatedAt;
-
-    @OneToMany(mappedBy = "grade", cascade = CascadeType.ALL)
-    private List<Lesson> lessons;
 }

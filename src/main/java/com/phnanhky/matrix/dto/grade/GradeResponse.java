@@ -12,8 +12,8 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 @AllArgsConstructor
 public class GradeResponse {
-    private Integer gradeId;
-    private Integer subjectId;
+    private String gradeId;
+    private String subjectId;
     private String subjectName;
     private String gradeLevel;
     private String gradeName;

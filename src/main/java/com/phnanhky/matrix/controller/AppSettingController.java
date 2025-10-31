@@ -23,7 +23,7 @@ public class AppSettingController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<AppSettingResponse> getSettingById(@PathVariable Integer id) {
+    public ResponseEntity<AppSettingResponse> getSettingById(@PathVariable String id) {
         return appSettingService.getSettingById(id)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
@@ -43,7 +43,7 @@ public class AppSettingController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<AppSettingResponse> updateSetting(@PathVariable Integer id, @RequestBody AppSettingRequest request) {
+    public ResponseEntity<AppSettingResponse> updateSetting(@PathVariable String id, @RequestBody AppSettingRequest request) {
         try {
             return ResponseEntity.ok(appSettingService.updateSetting(id, request));
         } catch (RuntimeException e) {
@@ -52,7 +52,7 @@ public class AppSettingController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteSetting(@PathVariable Integer id) {
+    public ResponseEntity<Void> deleteSetting(@PathVariable String id) {
         appSettingService.deleteSetting(id);
         return ResponseEntity.noContent().build();
     }

@@ -12,7 +12,7 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 @AllArgsConstructor
 public class QuestionTypeResponse {
-    private Integer questionTypeId;
+    private String questionTypeId;
     private String typeName;
     private String description;
     private LocalDateTime createdAt;

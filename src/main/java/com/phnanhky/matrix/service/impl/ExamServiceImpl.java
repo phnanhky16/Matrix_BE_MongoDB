@@ -28,7 +28,7 @@ public class ExamServiceImpl implements ExamService {
     }
 
     @Override
-    public Optional<ExamResponse> getExamById(Integer id) {
+    public Optional<ExamResponse> getExamById(String id) {
         return examRepository.findById(id)
                 .map(examMapper::toResponse);
     }
@@ -56,7 +56,7 @@ public class ExamServiceImpl implements ExamService {
     }
 
     @Override
-    public ExamResponse updateExam(Integer id, ExamRequest request) {
+    public ExamResponse updateExam(String id, ExamRequest request) {
         return examRepository.findById(id)
                 .map(existing -> {
                     examMapper.updateEntityFromRequest(request, existing);
@@ -67,7 +67,7 @@ public class ExamServiceImpl implements ExamService {
     }
 
     @Override
-    public void deleteExam(Integer id) {
+    public void deleteExam(String id) {
         examRepository.deleteById(id);
     }
 }

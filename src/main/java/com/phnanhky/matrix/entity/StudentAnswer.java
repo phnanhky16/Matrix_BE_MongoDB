@@ -1,12 +1,18 @@
 package com.phnanhky.matrix.entity;
 
-import jakarta.persistence.*;
-import lombok.*;
-import org.hibernate.annotations.CreationTimestamp;
-
 import java.time.LocalDateTime;
 
-@Entity
+import org.springframework.data.annotation.CreatedDate;
+import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.mapping.Document;
+
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+@Document(collection = "student_answers")
 @Getter
 @Setter
 @NoArgsConstructor
@@ -15,26 +21,16 @@ import java.time.LocalDateTime;
 public class StudentAnswer {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer answerId;
+    private String answerId;
 
-    @ManyToOne
-    @JoinColumn(name = "session_id", nullable = false)
-    private ExamSession examSession;
+    private String sessionId;        // Reference to ExamSession
+    private String questionId;       // Reference to Question
+    private String selectedOptionId; // Reference to Options
 
-    @ManyToOne
-    @JoinColumn(name = "question_id", nullable = false)
-    private Question question;
-
-    @ManyToOne
-    @JoinColumn(name = "selected_option_id")
-    private Options selectedOption;
-
-    @Column(columnDefinition = "TEXT")
     private String textAnswer; // For essay, fill-in-blank questions
 
     private Boolean isCorrect;
 
-    @CreationTimestamp
+    @CreatedDate
     private LocalDateTime answeredAt;
 }

@@ -28,7 +28,7 @@ public class LevelServiceImpl implements LevelService {
     }
 
     @Override
-    public Optional<LevelResponse> getLevelById(Integer id) {
+    public Optional<LevelResponse> getLevelById(String id) {
         return levelRepository.findById(id)
                 .map(levelMapper::toResponse);
     }
@@ -47,7 +47,7 @@ public class LevelServiceImpl implements LevelService {
     }
 
     @Override
-    public LevelResponse updateLevel(Integer id, LevelRequest request) {
+    public LevelResponse updateLevel(String id, LevelRequest request) {
         return levelRepository.findById(id)
                 .map(existing -> {
                     levelMapper.updateEntityFromRequest(request, existing);
@@ -58,7 +58,7 @@ public class LevelServiceImpl implements LevelService {
     }
 
     @Override
-    public void deleteLevel(Integer id) {
+    public void deleteLevel(String id) {
         levelRepository.deleteById(id);
     }
 }

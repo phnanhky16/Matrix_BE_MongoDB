@@ -15,11 +15,11 @@ public interface ExamSessionService {
     
     ExamSessionResponse getActiveSession(String studentEmail);
     
-    ExamSessionResponse getSessionById(Integer sessionId, String studentEmail);
+    ExamSessionResponse getSessionById(String sessionId, String studentEmail);
     
-    List<StudentAnswerResponse> getSessionAnswers(Integer sessionId, String studentEmail);
+    List<StudentAnswerResponse> getSessionAnswers(String sessionId, String studentEmail);
     
-    ExamSessionResponse submitExam(Integer sessionId, String studentEmail);
+    ExamSessionResponse submitExam(String sessionId, String studentEmail);
     
     List<ExamSessionResponse> getMyExamSessions(String studentEmail);
 }

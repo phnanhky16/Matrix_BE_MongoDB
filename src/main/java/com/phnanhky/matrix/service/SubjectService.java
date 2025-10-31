@@ -8,10 +8,10 @@ import java.util.Optional;
 
 public interface SubjectService {
     List<SubjectResponse> getAllSubjects();
-    Optional<SubjectResponse> getSubjectById(Integer id);
+    Optional<SubjectResponse> getSubjectById(String id);
     Optional<SubjectResponse> getSubjectByCode(String code);
     Optional<SubjectResponse> getSubjectByName(String name);
     SubjectResponse createSubject(SubjectRequest request);
-    SubjectResponse updateSubject(Integer id, SubjectRequest request);
-    void deleteSubject(Integer id);
+    SubjectResponse updateSubject(String id, SubjectRequest request);
+    void deleteSubject(String id);
 }

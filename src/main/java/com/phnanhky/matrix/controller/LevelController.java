@@ -23,7 +23,7 @@ public class LevelController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<LevelResponse> getLevelById(@PathVariable Integer id) {
+    public ResponseEntity<LevelResponse> getLevelById(@PathVariable String id) {
         return levelService.getLevelById(id)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
@@ -43,7 +43,7 @@ public class LevelController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<LevelResponse> updateLevel(@PathVariable Integer id, @RequestBody LevelRequest request) {
+    public ResponseEntity<LevelResponse> updateLevel(@PathVariable String id, @RequestBody LevelRequest request) {
         try {
             return ResponseEntity.ok(levelService.updateLevel(id, request));
         } catch (RuntimeException e) {
@@ -52,7 +52,7 @@ public class LevelController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteLevel(@PathVariable Integer id) {
+    public ResponseEntity<Void> deleteLevel(@PathVariable String id) {
         levelService.deleteLevel(id);
         return ResponseEntity.noContent().build();
     }

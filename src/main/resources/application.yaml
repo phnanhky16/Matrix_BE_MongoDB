@@ -1,19 +1,13 @@
 spring:
   application:
     name: matrix
-  datasource:
-    url: jdbc:mysql://localhost:3306/matrix_db?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
-    username: root
-    password: docker
-    driver-class-name: com.mysql.cj.jdbc.Driver
-  jpa:
-    hibernate:
-      ddl-auto: update  # Tự động tạo lại database mỗi lần chạy
-    show-sql: true
-    properties:
-      hibernate:
-        dialect: org.hibernate.dialect.MySQL8Dialect
-        format_sql: true
+
+  # MongoDB Configuration
+  data:
+    mongodb:
+      uri: mongodb://root:docker@localhost:27017/matrix_db?authSource=admin
+      database: matrix_db
+      auto-index-creation: true
 
 # JWT Configuration
 jwt:
@@ -23,6 +17,5 @@ jwt:
 # Logging
 logging:
   level:
-    org.hibernate.SQL: DEBUG
-    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+    org.springframework.data.mongodb: DEBUG
     com.phnanhky.matrix: DEBUG

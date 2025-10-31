@@ -25,14 +25,14 @@ public class MatrixController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<MatrixResponse> getMatrixById(@PathVariable Integer id) {
+    public ResponseEntity<MatrixResponse> getMatrixById(@PathVariable String id) {
         return matrixService.getMatrixById(id)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
 
     @GetMapping("/exam/{examId}")
-    public ResponseEntity<List<MatrixResponse>> getMatricesByExamId(@PathVariable Integer examId) {
+    public ResponseEntity<List<MatrixResponse>> getMatricesByExamId(@PathVariable String examId) {
         return ResponseEntity.ok(matrixService.getMatricesByExamId(examId));
     }
 
@@ -50,7 +50,7 @@ public class MatrixController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<MatrixResponse> updateMatrix(@PathVariable Integer id, @RequestBody MatrixRequest request) {
+    public ResponseEntity<MatrixResponse> updateMatrix(@PathVariable String id, @RequestBody MatrixRequest request) {
         try {
             return ResponseEntity.ok(matrixService.updateMatrix(id, request));
         } catch (RuntimeException e) {
@@ -59,7 +59,7 @@ public class MatrixController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteMatrix(@PathVariable Integer id) {
+    public ResponseEntity<Void> deleteMatrix(@PathVariable String id) {
         matrixService.deleteMatrix(id);
         return ResponseEntity.noContent().build();
     }

@@ -28,7 +28,7 @@ public class QuestionTypeServiceImpl implements QuestionTypeService {
     }
 
     @Override
-    public Optional<QuestionTypeResponse> getQuestionTypeById(Integer id) {
+    public Optional<QuestionTypeResponse> getQuestionTypeById(String id) {
         return questionTypeRepository.findById(id)
                 .map(questionTypeMapper::toResponse);
     }
@@ -47,7 +47,7 @@ public class QuestionTypeServiceImpl implements QuestionTypeService {
     }
 
     @Override
-    public QuestionTypeResponse updateQuestionType(Integer id, QuestionTypeRequest request) {
+    public QuestionTypeResponse updateQuestionType(String id, QuestionTypeRequest request) {
         return questionTypeRepository.findById(id)
                 .map(existing -> {
                     questionTypeMapper.updateEntityFromRequest(request, existing);
@@ -58,7 +58,7 @@ public class QuestionTypeServiceImpl implements QuestionTypeService {
     }
 
     @Override
-    public void deleteQuestionType(Integer id) {
+    public void deleteQuestionType(String id) {
         questionTypeRepository.deleteById(id);
     }
 }

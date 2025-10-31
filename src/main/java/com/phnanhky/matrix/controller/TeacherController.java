@@ -24,7 +24,7 @@ public class TeacherController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<TeacherResponse> getTeacherById(@PathVariable Integer id) {
+    public ResponseEntity<TeacherResponse> getTeacherById(@PathVariable String id) {
         return teacherService.getTeacherById(id)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
@@ -55,7 +55,7 @@ public class TeacherController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<TeacherResponse> updateTeacher(@PathVariable Integer id, @RequestBody TeacherRequest request) {
+    public ResponseEntity<TeacherResponse> updateTeacher(@PathVariable String id, @RequestBody TeacherRequest request) {
         try {
             return ResponseEntity.ok(teacherService.updateTeacher(id, request));
         } catch (RuntimeException e) {
@@ -74,7 +74,7 @@ public class TeacherController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteTeacher(@PathVariable Integer id) {
+    public ResponseEntity<Void> deleteTeacher(@PathVariable String id) {
         teacherService.deleteTeacher(id);
         return ResponseEntity.noContent().build();
     }

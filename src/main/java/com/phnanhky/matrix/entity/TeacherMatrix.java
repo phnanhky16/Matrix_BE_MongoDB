@@ -1,11 +1,18 @@
 package com.phnanhky.matrix.entity;
 
-import jakarta.persistence.*;
-import lombok.*;
-import org.hibernate.annotations.CreationTimestamp;
 import java.time.LocalDateTime;
 
-@Entity
+import org.springframework.data.annotation.CreatedDate;
+import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.mapping.Document;
+
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+@Document(collection = "teacher_matrices")
 @Getter
 @Setter
 @NoArgsConstructor
@@ -14,21 +21,14 @@ import java.time.LocalDateTime;
 public class TeacherMatrix {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer id;
+    private String id;
 
-    @ManyToOne
-    @JoinColumn(name = "teacher_id")
-    private Teacher teacher;
+    private String teacherId;  // Reference to Teacher
+    private String matrixId;   // Reference to Matrix
 
-    @ManyToOne
-    @JoinColumn(name = "matrix_id")
-    private Matrix matrix;
-
-    @Enumerated(EnumType.STRING)
     private Role role;
 
-    @CreationTimestamp
+    @CreatedDate
     private LocalDateTime assignedDate;
 
     private LocalDateTime createdAt;

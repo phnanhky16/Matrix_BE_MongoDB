@@ -25,8 +25,8 @@ public class CreateMatrixWithQuestionsRequest {
     private String matrixDescription;
 
     // Question selection criteria
-    private List<Integer> lessonIds;  // List of lesson IDs to include
-    private List<Integer> levelIds;   // List of difficulty level IDs to include
+    private List<String> lessonIds;  // List of lesson IDs to include
+    private List<String> levelIds;   // List of difficulty level IDs to include
     private Integer questionsPerLesson; // How many questions per lesson (optional)
 
     // Optional: specific distribution by level

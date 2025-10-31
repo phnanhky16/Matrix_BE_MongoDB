@@ -8,10 +8,10 @@ import java.util.Optional;
 
 public interface GradeService {
     List<GradeResponse> getAllGrades();
-    Optional<GradeResponse> getGradeById(Integer id);
-    List<GradeResponse> getGradesBySubjectId(Integer subjectId);
+    Optional<GradeResponse> getGradeById(String id);
+    List<GradeResponse> getGradesBySubjectId(String subjectId);
     List<GradeResponse> getGradesByLevel(String level);
     GradeResponse createGrade(GradeRequest request);
-    GradeResponse updateGrade(Integer id, GradeRequest request);
-    void deleteGrade(Integer id);
+    GradeResponse updateGrade(String id, GradeRequest request);
+    void deleteGrade(String id);
 }

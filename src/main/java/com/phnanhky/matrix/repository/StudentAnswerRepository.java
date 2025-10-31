@@ -1,22 +1,22 @@
 package com.phnanhky.matrix.repository;
 
 import com.phnanhky.matrix.entity.StudentAnswer;
-import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.mongodb.repository.MongoRepository;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
 import java.util.Optional;
 
 @Repository
-public interface StudentAnswerRepository extends JpaRepository<StudentAnswer, Integer> {
+public interface StudentAnswerRepository extends MongoRepository<StudentAnswer, String> {
     
-    List<StudentAnswer> findByExamSessionSessionIdOrderByAnsweredAt(Integer sessionId);
+    List<StudentAnswer> findBySessionIdOrderByAnsweredAt(String sessionId);
     
-    Optional<StudentAnswer> findByExamSessionSessionIdAndQuestionQuestionId(Integer sessionId, Integer questionId);
+    Optional<StudentAnswer> findBySessionIdAndQuestionId(String sessionId, String questionId);
     
-    Long countByExamSessionSessionId(Integer sessionId);
+    Long countBySessionId(String sessionId);
     
-    Long countByExamSessionSessionIdAndIsCorrect(Integer sessionId, Boolean isCorrect);
+    Long countBySessionIdAndIsCorrect(String sessionId, Boolean isCorrect);
     
-    void deleteByExamSessionSessionId(Integer sessionId);
+    void deleteBySessionId(String sessionId);
 }

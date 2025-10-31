@@ -30,14 +30,22 @@ public class LessonServiceImpl implements LessonService {
     }
 
     @Override
-    public Optional<LessonResponse> getLessonById(Integer id) {
+    public Optional<LessonResponse> getLessonById(String id) {
         return lessonRepository.findById(id)
-                .map(lessonMapper::toResponse);
+                .map(lesson -> {
+                    LessonResponse response = lessonMapper.toResponse(lesson);
+                    // Populate grade name if needed
+                    if (lesson.getGradeId() != null) {
+                        gradeRepository.findById(lesson.getGradeId())
+                                .ifPresent(grade -> response.setGradeName(grade.getGradeName()));
+                    }
+                    return response;
+                });
     }
 
     @Override
-    public List<LessonResponse> getLessonsByGradeId(Integer gradeId) {
-        return lessonRepository.findByGradeGradeIdOrderByLessonOrder(gradeId).stream()
+    public List<LessonResponse> getLessonsByGradeId(String gradeId) {
+        return lessonRepository.findByGradeIdOrderByLessonOrder(gradeId).stream()
                 .map(lessonMapper::toResponse)
                 .collect(Collectors.toList());
     }
@@ -52,33 +60,37 @@ public class LessonServiceImpl implements LessonService {
     @Override
     public LessonResponse createLesson(LessonRequest request) {
         Lesson lesson = lessonMapper.toEntity(request);
-        // Load grade
-        if (request.getGradeId() != null) {
-            gradeRepository.findById(request.getGradeId())
-                    .ifPresent(lesson::setGrade);
-        }
+        // gradeId is already set by mapper
         Lesson saved = lessonRepository.save(lesson);
-        return lessonMapper.toResponse(saved);
+        LessonResponse response = lessonMapper.toResponse(saved);
+        // Populate grade name
+        if (saved.getGradeId() != null) {
+            gradeRepository.findById(saved.getGradeId())
+                    .ifPresent(grade -> response.setGradeName(grade.getGradeName()));
+        }
+        return response;
     }
 
     @Override
-    public LessonResponse updateLesson(Integer id, LessonRequest request) {
+    public LessonResponse updateLesson(String id, LessonRequest request) {
         return lessonRepository.findById(id)
                 .map(existing -> {
                     lessonMapper.updateEntityFromRequest(request, existing);
-                    // Load grade
-                    if (request.getGradeId() != null) {
-                        gradeRepository.findById(request.getGradeId())
-                                .ifPresent(existing::setGrade);
-                    }
+                    // gradeId is updated by mapper
                     Lesson saved = lessonRepository.save(existing);
-                    return lessonMapper.toResponse(saved);
+                    LessonResponse response = lessonMapper.toResponse(saved);
+                    // Populate grade name
+                    if (saved.getGradeId() != null) {
+                        gradeRepository.findById(saved.getGradeId())
+                                .ifPresent(grade -> response.setGradeName(grade.getGradeName()));
+                    }
+                    return response;
                 })
                 .orElseThrow(() -> new RuntimeException("Lesson not found with id: " + id));
     }
 
     @Override
-    public void deleteLesson(Integer id) {
+    public void deleteLesson(String id) {
         lessonRepository.deleteById(id);
     }
 }

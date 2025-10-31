@@ -23,7 +23,7 @@ public class QuestionTypeController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<QuestionTypeResponse> getQuestionTypeById(@PathVariable Integer id) {
+    public ResponseEntity<QuestionTypeResponse> getQuestionTypeById(@PathVariable String id) {
         return questionTypeService.getQuestionTypeById(id)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
@@ -43,7 +43,7 @@ public class QuestionTypeController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<QuestionTypeResponse> updateQuestionType(@PathVariable Integer id, @RequestBody QuestionTypeRequest request) {
+    public ResponseEntity<QuestionTypeResponse> updateQuestionType(@PathVariable String id, @RequestBody QuestionTypeRequest request) {
         try {
             return ResponseEntity.ok(questionTypeService.updateQuestionType(id, request));
         } catch (RuntimeException e) {
@@ -52,7 +52,7 @@ public class QuestionTypeController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteQuestionType(@PathVariable Integer id) {
+    public ResponseEntity<Void> deleteQuestionType(@PathVariable String id) {
         questionTypeService.deleteQuestionType(id);
         return ResponseEntity.noContent().build();
     }

@@ -1,24 +1,24 @@
 package com.phnanhky.matrix.repository;
 
 import com.phnanhky.matrix.entity.ExamSession;
-import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.mongodb.repository.MongoRepository;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
 import java.util.Optional;
 
 @Repository
-public interface ExamSessionRepository extends JpaRepository<ExamSession, Integer> {
+public interface ExamSessionRepository extends MongoRepository<ExamSession, String> {
     
-    List<ExamSession> findByStudentStudentIdOrderByStartTimeDesc(Integer studentId);
+    List<ExamSession> findByStudentIdOrderByStartTimeDesc(String studentId);
     
-    List<ExamSession> findByStudentStudentIdAndStatusOrderByStartTimeDesc(Integer studentId, ExamSession.SessionStatus status);
+    List<ExamSession> findByStudentIdAndStatusOrderByStartTimeDesc(String studentId, ExamSession.SessionStatus status);
     
-    Optional<ExamSession> findByStudentStudentIdAndStatus(Integer studentId, ExamSession.SessionStatus status);
+    Optional<ExamSession> findByStudentIdAndStatus(String studentId, ExamSession.SessionStatus status);
     
-    List<ExamSession> findByExamExamIdOrderByStartTimeDesc(Integer examId);
+    List<ExamSession> findByExamIdOrderByStartTimeDesc(String examId);
     
-    List<ExamSession> findByMatrixMatrixIdOrderByStartTimeDesc(Integer matrixId);
+    List<ExamSession> findByMatrixIdOrderByStartTimeDesc(String matrixId);
     
-    Optional<ExamSession> findBySessionIdAndStudentStudentId(Integer sessionId, Integer studentId);
+    Optional<ExamSession> findBySessionIdAndStudentId(String sessionId, String studentId);
 }

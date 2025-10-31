@@ -28,7 +28,7 @@ public class AppSettingServiceImpl implements AppSettingService {
     }
 
     @Override
-    public Optional<AppSettingResponse> getSettingById(Integer id) {
+    public Optional<AppSettingResponse> getSettingById(String id) {
         return appSettingRepository.findById(id)
                 .map(appSettingMapper::toResponse);
     }
@@ -47,7 +47,7 @@ public class AppSettingServiceImpl implements AppSettingService {
     }
 
     @Override
-    public AppSettingResponse updateSetting(Integer id, AppSettingRequest request) {
+    public AppSettingResponse updateSetting(String id, AppSettingRequest request) {
         return appSettingRepository.findById(id)
                 .map(existing -> {
                     appSettingMapper.updateEntityFromRequest(request, existing);
@@ -58,7 +58,7 @@ public class AppSettingServiceImpl implements AppSettingService {
     }
 
     @Override
-    public void deleteSetting(Integer id) {
+    public void deleteSetting(String id) {
         appSettingRepository.deleteById(id);
     }
 }

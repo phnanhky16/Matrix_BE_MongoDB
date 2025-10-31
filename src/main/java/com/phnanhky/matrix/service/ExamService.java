@@ -8,10 +8,10 @@ import java.util.Optional;
 
 public interface ExamService {
     List<ExamResponse> getAllExams();
-    Optional<ExamResponse> getExamById(Integer id);
+    Optional<ExamResponse> getExamById(String id);
     List<ExamResponse> getExamsByStatus(String status);
     List<ExamResponse> searchExamsByName(String name);
     ExamResponse createExam(ExamRequest request);
-    ExamResponse updateExam(Integer id, ExamRequest request);
-    void deleteExam(Integer id);
+    ExamResponse updateExam(String id, ExamRequest request);
+    void deleteExam(String id);
 }

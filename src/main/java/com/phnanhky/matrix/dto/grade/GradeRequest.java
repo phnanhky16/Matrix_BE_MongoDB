@@ -10,7 +10,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class GradeRequest {
-    private Integer subjectId;
+    private String subjectId;
     private String gradeLevel;
     private String gradeName;
     private String description;

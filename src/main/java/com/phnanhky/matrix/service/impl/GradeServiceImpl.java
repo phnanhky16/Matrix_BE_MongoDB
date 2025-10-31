@@ -30,14 +30,22 @@ public class GradeServiceImpl implements GradeService {
     }
 
     @Override
-    public Optional<GradeResponse> getGradeById(Integer id) {
+    public Optional<GradeResponse> getGradeById(String id) {
         return gradeRepository.findById(id)
-                .map(gradeMapper::toResponse);
+                .map(grade -> {
+                    GradeResponse response = gradeMapper.toResponse(grade);
+                    // Populate subject name if needed
+                    if (grade.getSubjectId() != null) {
+                        subjectRepository.findById(grade.getSubjectId())
+                                .ifPresent(subject -> response.setSubjectName(subject.getSubjectName()));
+                    }
+                    return response;
+                });
     }
 
     @Override
-    public List<GradeResponse> getGradesBySubjectId(Integer subjectId) {
-        return gradeRepository.findBySubjectSubjectId(subjectId).stream()
+    public List<GradeResponse> getGradesBySubjectId(String subjectId) {
+        return gradeRepository.findBySubjectId(subjectId).stream()
                 .map(gradeMapper::toResponse)
                 .collect(Collectors.toList());
     }
@@ -52,33 +60,37 @@ public class GradeServiceImpl implements GradeService {
     @Override
     public GradeResponse createGrade(GradeRequest request) {
         Grade grade = gradeMapper.toEntity(request);
-        // Load subject
-        if (request.getSubjectId() != null) {
-            subjectRepository.findById(request.getSubjectId())
-                    .ifPresent(grade::setSubject);
-        }
+        // subjectId is already set by mapper
         Grade saved = gradeRepository.save(grade);
-        return gradeMapper.toResponse(saved);
+        GradeResponse response = gradeMapper.toResponse(saved);
+        // Populate subject name
+        if (saved.getSubjectId() != null) {
+            subjectRepository.findById(saved.getSubjectId())
+                    .ifPresent(subject -> response.setSubjectName(subject.getSubjectName()));
+        }
+        return response;
     }
 
     @Override
-    public GradeResponse updateGrade(Integer id, GradeRequest request) {
+    public GradeResponse updateGrade(String id, GradeRequest request) {
         return gradeRepository.findById(id)
                 .map(existing -> {
                     gradeMapper.updateEntityFromRequest(request, existing);
-                    // Load subject
-                    if (request.getSubjectId() != null) {
-                        subjectRepository.findById(request.getSubjectId())
-                                .ifPresent(existing::setSubject);
-                    }
+                    // subjectId is updated by mapper
                     Grade saved = gradeRepository.save(existing);
-                    return gradeMapper.toResponse(saved);
+                    GradeResponse response = gradeMapper.toResponse(saved);
+                    // Populate subject name
+                    if (saved.getSubjectId() != null) {
+                        subjectRepository.findById(saved.getSubjectId())
+                                .ifPresent(subject -> response.setSubjectName(subject.getSubjectName()));
+                    }
+                    return response;
                 })
                 .orElseThrow(() -> new RuntimeException("Grade not found with id: " + id));
     }
 
     @Override
-    public void deleteGrade(Integer id) {
+    public void deleteGrade(String id) {
         gradeRepository.deleteById(id);
     }
 }

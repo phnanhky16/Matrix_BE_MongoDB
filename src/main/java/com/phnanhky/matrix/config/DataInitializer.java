@@ -34,6 +34,12 @@ public class DataInitializer implements CommandLineRunner {
     public void run(String... args) throws Exception {
         log.info("Starting data initialization...");
 
+        // Check if data already exists
+        if (studentRepository.count() > 0) {
+            log.info("Data already initialized. Skipping...");
+            return;
+        }
+
         // 1. Create Students
         Student student1 = createStudent("John", "Doe", "john.doe@student.com", "0123456789");
         Student student2 = createStudent("Jane", "Smith", "jane.smith@student.com", "0123456788");
@@ -225,7 +231,7 @@ public class DataInitializer implements CommandLineRunner {
         grade.setGradeLevel(level);
         grade.setGradeName(name);
         grade.setDescription(description);
-        grade.setSubject(subject);
+        grade.setSubjectId(subject.getSubjectId());
         grade.setCreatedAt(LocalDateTime.now());
         grade.setUpdatedAt(LocalDateTime.now());
         return gradeRepository.save(grade);
@@ -237,7 +243,7 @@ public class DataInitializer implements CommandLineRunner {
         lesson.setLessonContent(content);
         lesson.setLessonOrder(order);
         lesson.setLearningObjectives(objectives);
-        lesson.setGrade(grade);
+        lesson.setGradeId(grade.getGradeId());
         lesson.setCreatedAt(LocalDateTime.now());
         lesson.setUpdatedAt(LocalDateTime.now());
         return lessonRepository.save(lesson);
@@ -268,9 +274,9 @@ public class DataInitializer implements CommandLineRunner {
         question.setCorrectAnswer(correctAnswer);
         question.setMarks(marks);
         question.setExplanation(explanation);
-        question.setLesson(lesson);
-        question.setQuestionType(type);
-        question.setLevel(level);
+        question.setLessonId(lesson.getLessonId());
+        question.setQuestionTypeId(type.getQuestionTypeId());
+        question.setLevelId(level.getLevelId());
         question.setCreatedAt(LocalDateTime.now());
         question.setUpdatedAt(LocalDateTime.now());
         return questionRepository.save(question);
@@ -279,7 +285,7 @@ public class DataInitializer implements CommandLineRunner {
     private void createOptions(Question question, List<String> optionTexts, int correctIndex) {
         for (int i = 0; i < optionTexts.size(); i++) {
             Options option = new Options();
-            option.setQuestion(question);
+            option.setQuestionId(question.getQuestionId());
             option.setOptionText(optionTexts.get(i));
             option.setIsCorrect(i == correctIndex);
             option.setOptionOrder(i + 1);
@@ -307,7 +313,7 @@ public class DataInitializer implements CommandLineRunner {
         matrix.setMatrixName(name);
         matrix.setDescription(description);
         matrix.setTotalQuestions(totalQuestions);
-        matrix.setExam(exam);
+        matrix.setExamId(exam.getExamId());
         matrix.setCreatedAt(LocalDateTime.now());
         matrix.setUpdatedAt(LocalDateTime.now());
         return matrixRepository.save(matrix);
@@ -316,8 +322,8 @@ public class DataInitializer implements CommandLineRunner {
     private MatrixQuestion createMatrixQuestion(Matrix matrix, Question question,
                                                 int order, Double marks) {
         MatrixQuestion mq = new MatrixQuestion();
-        mq.setMatrix(matrix);
-        mq.setQuestion(question);
+        mq.setMatrixId(matrix.getMatrixId());
+        mq.setQuestionId(question.getQuestionId());
         mq.setQuestionOrder(order);
         mq.setMarksAllocated(marks);
         mq.setCreatedAt(LocalDateTime.now());

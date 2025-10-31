@@ -23,14 +23,14 @@ public class GradeController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<GradeResponse> getGradeById(@PathVariable Integer id) {
+    public ResponseEntity<GradeResponse> getGradeById(@PathVariable String id) {
         return gradeService.getGradeById(id)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
 
     @GetMapping("/subject/{subjectId}")
-    public ResponseEntity<List<GradeResponse>> getGradesBySubjectId(@PathVariable Integer subjectId) {
+    public ResponseEntity<List<GradeResponse>> getGradesBySubjectId(@PathVariable String subjectId) {
         return ResponseEntity.ok(gradeService.getGradesBySubjectId(subjectId));
     }
 
@@ -46,7 +46,7 @@ public class GradeController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<GradeResponse> updateGrade(@PathVariable Integer id, @RequestBody GradeRequest request) {
+    public ResponseEntity<GradeResponse> updateGrade(@PathVariable String id, @RequestBody GradeRequest request) {
         try {
             return ResponseEntity.ok(gradeService.updateGrade(id, request));
         } catch (RuntimeException e) {
@@ -55,7 +55,7 @@ public class GradeController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteGrade(@PathVariable Integer id) {
+    public ResponseEntity<Void> deleteGrade(@PathVariable String id) {
         gradeService.deleteGrade(id);
         return ResponseEntity.noContent().build();
     }

@@ -9,21 +9,17 @@ import org.mapstruct.MappingTarget;
 
 @Mapper(componentModel = "spring")
 public interface GradeMapper {
-    @Mapping(target = "subjectId", source = "subject.subjectId")
-    @Mapping(target = "subjectName", source = "subject.subjectName")
+    // Note: subjectName will be set manually in service layer
+    @Mapping(target = "subjectName", ignore = true)
     GradeResponse toResponse(Grade grade);
     
-    @Mapping(target = "subject.subjectId", source = "subjectId")
     @Mapping(target = "gradeId", ignore = true)
     @Mapping(target = "createdAt", ignore = true)
     @Mapping(target = "updatedAt", ignore = true)
-    @Mapping(target = "lessons", ignore = true)
     Grade toEntity(GradeRequest request);
     
-    @Mapping(target = "subject.subjectId", source = "subjectId")
     @Mapping(target = "gradeId", ignore = true)
     @Mapping(target = "createdAt", ignore = true)
     @Mapping(target = "updatedAt", ignore = true)
-    @Mapping(target = "lessons", ignore = true)
     void updateEntityFromRequest(GradeRequest request, @MappingTarget Grade grade);
 }

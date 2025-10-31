@@ -12,11 +12,11 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 @AllArgsConstructor
 public class StudentAnswerResponse {
-    private Integer answerId;
-    private Integer sessionId;
-    private Integer questionId;
+    private String answerId;
+    private String sessionId;
+    private String questionId;
     private String questionText;
-    private Integer selectedOptionId;
+    private String selectedOptionId;
     private String selectedOptionText;
     private String textAnswer;
     private Boolean isCorrect;

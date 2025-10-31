@@ -13,11 +13,11 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 public class ExamResultResponse {
-    private Integer resultId;
-    private Integer sessionId;
-    private Integer studentId;
+    private String resultId;
+    private String sessionId;
+    private String studentId;
     private String studentName;
-    private Integer examId;
+    private String examId;
     private String examName;
     private Double score;
     private Double percentage;

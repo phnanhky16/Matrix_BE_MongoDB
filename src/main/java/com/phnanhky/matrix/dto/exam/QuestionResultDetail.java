@@ -12,15 +12,15 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 public class QuestionResultDetail {
-    private Integer questionId;
+    private String questionId;
     private String questionText;
     private String questionType;
     private Integer marks;
-    private Integer selectedOptionId;
+    private String selectedOptionId;
     private String selectedOptionText;
     private String textAnswer;
     private Boolean isCorrect;
-    private Integer correctOptionId;
+    private String correctOptionId;
     private String correctOptionText;
     private List<OptionDetail> allOptions;
 }

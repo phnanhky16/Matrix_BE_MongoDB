@@ -28,7 +28,7 @@ public class SubjectServiceImpl implements SubjectService {
     }
 
     @Override
-    public Optional<SubjectResponse> getSubjectById(Integer id) {
+    public Optional<SubjectResponse> getSubjectById(String id) {
         return subjectRepository.findById(id)
                 .map(subjectMapper::toResponse);
     }
@@ -53,7 +53,7 @@ public class SubjectServiceImpl implements SubjectService {
     }
 
     @Override
-    public SubjectResponse updateSubject(Integer id, SubjectRequest request) {
+    public SubjectResponse updateSubject(String id, SubjectRequest request) {
         return subjectRepository.findById(id)
                 .map(existing -> {
                     subjectMapper.updateEntityFromRequest(request, existing);
@@ -64,7 +64,7 @@ public class SubjectServiceImpl implements SubjectService {
     }
 
     @Override
-    public void deleteSubject(Integer id) {
+    public void deleteSubject(String id) {
         subjectRepository.deleteById(id);
     }
 }

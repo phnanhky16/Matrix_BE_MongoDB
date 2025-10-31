@@ -8,10 +8,10 @@ import org.mapstruct.Mapping;
 @Mapper(componentModel = "spring")
 public interface StudentAnswerMapper {
     
-    @Mapping(source = "examSession.sessionId", target = "sessionId")
-    @Mapping(source = "question.questionId", target = "questionId")
-    @Mapping(source = "question.questionText", target = "questionText")
-    @Mapping(source = "selectedOption.optionId", target = "selectedOptionId")
-    @Mapping(source = "selectedOption.optionText", target = "selectedOptionText")
+    @Mapping(target = "sessionId", ignore = true)
+    @Mapping(target = "questionId", ignore = true)
+    @Mapping(target = "questionText", ignore = true)
+    @Mapping(target = "selectedOptionId", ignore = true)
+    @Mapping(target = "selectedOptionText", ignore = true)
     StudentAnswerResponse toResponse(StudentAnswer studentAnswer);
 }

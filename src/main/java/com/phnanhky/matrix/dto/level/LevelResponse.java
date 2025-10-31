@@ -12,7 +12,7 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 @AllArgsConstructor
 public class LevelResponse {
-    private Integer levelId;
+    private String levelId;
     private String levelName;
     private Integer difficultyScore;
     private String description;

@@ -8,8 +8,8 @@ import java.util.Optional;
 
 public interface OptionService {
     List<OptionResponse> getAllOptions();
-    Optional<OptionResponse> getOptionById(Integer id);
+    Optional<OptionResponse> getOptionById(String id);
     OptionResponse createOption(OptionRequest request);
-    OptionResponse updateOption(Integer id, OptionRequest request);
-    void deleteOption(Integer id);
+    OptionResponse updateOption(String id, OptionRequest request);
+    void deleteOption(String id);
 }

@@ -12,7 +12,7 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 @AllArgsConstructor
 public class OptionResponse {
-    private Integer optionId;
+    private String optionId;
     private String optionText;
     private Boolean isCorrect;
     private Integer optionOrder;

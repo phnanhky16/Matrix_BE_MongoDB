@@ -44,7 +44,7 @@ public class ExamSessionServiceImpl implements ExamSessionService {
                 .orElseThrow(() -> new RuntimeException("Student not found"));
 
         Optional<ExamSession> activeSession = examSessionRepository
-                .findByStudentStudentIdAndStatus(student.getStudentId(), ExamSession.SessionStatus.IN_PROGRESS);
+                .findByStudentIdAndStatus(student.getStudentId(), ExamSession.SessionStatus.IN_PROGRESS);
         
         if (activeSession.isPresent()) {
             throw new RuntimeException("You already have an active exam session");
@@ -59,9 +59,9 @@ public class ExamSessionServiceImpl implements ExamSessionService {
 
         // Create new session
         ExamSession session = ExamSession.builder()
-                .student(student)
-                .exam(exam)
-                .matrix(matrix)
+                .studentId(student.getStudentId())
+                .examId(exam.getExamId())
+                .matrixId(matrix.getMatrixId())
                 .startTime(LocalDateTime.now())
                 .status(ExamSession.SessionStatus.IN_PROGRESS)
                 .timeSpent(0)
@@ -73,7 +73,7 @@ public class ExamSessionServiceImpl implements ExamSessionService {
         ExamSessionResponse response = examSessionMapper.toResponse(session);
         
         // Get total questions from matrix
-        Long totalQuestions = matrixQuestionRepository.countByMatrixMatrixId(matrix.getMatrixId());
+        Long totalQuestions = matrixQuestionRepository.countByMatrixId(matrix.getMatrixId());
         response.setTotalQuestions(totalQuestions.intValue());
 
         return response;
@@ -87,7 +87,7 @@ public class ExamSessionServiceImpl implements ExamSessionService {
                 .orElseThrow(() -> new RuntimeException("Student not found"));
 
         ExamSession session = examSessionRepository
-                .findBySessionIdAndStudentStudentId(request.getSessionId(), student.getStudentId())
+                .findBySessionIdAndStudentId(request.getSessionId(), student.getStudentId())
                 .orElseThrow(() -> new RuntimeException("Session not found or does not belong to you"));
 
         if (session.getStatus() != ExamSession.SessionStatus.IN_PROGRESS) {
@@ -100,7 +100,7 @@ public class ExamSessionServiceImpl implements ExamSessionService {
 
         // Check if answer already exists
         Optional<StudentAnswer> existingAnswer = studentAnswerRepository
-                .findByExamSessionSessionIdAndQuestionQuestionId(session.getSessionId(), question.getQuestionId());
+                .findBySessionIdAndQuestionId(session.getSessionId(), question.getQuestionId());
 
         StudentAnswer answer;
         if (existingAnswer.isPresent()) {
@@ -109,15 +109,15 @@ public class ExamSessionServiceImpl implements ExamSessionService {
         } else {
             // Create new answer
             answer = new StudentAnswer();
-            answer.setExamSession(session);
-            answer.setQuestion(question);
+            answer.setSessionId(session.getSessionId());
+            answer.setQuestionId(question.getQuestionId());
         }
 
         // Set answer data
         if (request.getSelectedOptionId() != null) {
             Options option = optionRepository.findById(request.getSelectedOptionId())
                     .orElseThrow(() -> new RuntimeException("Option not found"));
-            answer.setSelectedOption(option);
+            answer.setSelectedOptionId(option.getOptionId());
             answer.setIsCorrect(option.getIsCorrect());
         }
 
@@ -139,14 +139,14 @@ public class ExamSessionServiceImpl implements ExamSessionService {
                 .orElseThrow(() -> new RuntimeException("Student not found"));
 
         ExamSession session = examSessionRepository
-                .findByStudentStudentIdAndStatus(student.getStudentId(), ExamSession.SessionStatus.IN_PROGRESS)
+                .findByStudentIdAndStatus(student.getStudentId(), ExamSession.SessionStatus.IN_PROGRESS)
                 .orElseThrow(() -> new RuntimeException("No active exam session found"));
 
         ExamSessionResponse response = examSessionMapper.toResponse(session);
         
         // Get total questions and answered count
-        Long totalQuestions = matrixQuestionRepository.countByMatrixMatrixId(session.getMatrix().getMatrixId());
-        Long answeredCount = studentAnswerRepository.countByExamSessionSessionId(session.getSessionId());
+        Long totalQuestions = matrixQuestionRepository.countByMatrixId(session.getMatrixId());
+        Long answeredCount = studentAnswerRepository.countBySessionId(session.getSessionId());
         
         response.setTotalQuestions(totalQuestions.intValue());
 
@@ -154,32 +154,32 @@ public class ExamSessionServiceImpl implements ExamSessionService {
     }
 
     @Override
-    public ExamSessionResponse getSessionById(Integer sessionId, String studentEmail) {
+    public ExamSessionResponse getSessionById(String sessionId, String studentEmail) {
         Student student = studentRepository.findByEmail(studentEmail)
                 .orElseThrow(() -> new RuntimeException("Student not found"));
 
         ExamSession session = examSessionRepository
-                .findBySessionIdAndStudentStudentId(sessionId, student.getStudentId())
+                .findBySessionIdAndStudentId(sessionId, student.getStudentId())
                 .orElseThrow(() -> new RuntimeException("Session not found"));
 
         ExamSessionResponse response = examSessionMapper.toResponse(session);
         
-        Long totalQuestions = matrixQuestionRepository.countByMatrixMatrixId(session.getMatrix().getMatrixId());
+        Long totalQuestions = matrixQuestionRepository.countByMatrixId(session.getMatrixId());
         response.setTotalQuestions(totalQuestions.intValue());
 
         return response;
     }
 
     @Override
-    public List<StudentAnswerResponse> getSessionAnswers(Integer sessionId, String studentEmail) {
+    public List<StudentAnswerResponse> getSessionAnswers(String sessionId, String studentEmail) {
         Student student = studentRepository.findByEmail(studentEmail)
                 .orElseThrow(() -> new RuntimeException("Student not found"));
 
         // Verify session belongs to student
-        examSessionRepository.findBySessionIdAndStudentStudentId(sessionId, student.getStudentId())
+        examSessionRepository.findBySessionIdAndStudentId(sessionId, student.getStudentId())
                 .orElseThrow(() -> new RuntimeException("Session not found"));
 
-        List<StudentAnswer> answers = studentAnswerRepository.findByExamSessionSessionIdOrderByAnsweredAt(sessionId);
+        List<StudentAnswer> answers = studentAnswerRepository.findBySessionIdOrderByAnsweredAt(sessionId);
         
         return answers.stream()
                 .map(studentAnswerMapper::toResponse)
@@ -188,12 +188,12 @@ public class ExamSessionServiceImpl implements ExamSessionService {
 
     @Override
     @Transactional
-    public ExamSessionResponse submitExam(Integer sessionId, String studentEmail) {
+    public ExamSessionResponse submitExam(String sessionId, String studentEmail) {
         Student student = studentRepository.findByEmail(studentEmail)
                 .orElseThrow(() -> new RuntimeException("Student not found"));
 
         ExamSession session = examSessionRepository
-                .findBySessionIdAndStudentStudentId(sessionId, student.getStudentId())
+                .findBySessionIdAndStudentId(sessionId, student.getStudentId())
                 .orElseThrow(() -> new RuntimeException("Session not found"));
 
         if (session.getStatus() != ExamSession.SessionStatus.IN_PROGRESS) {
@@ -213,7 +213,7 @@ public class ExamSessionServiceImpl implements ExamSessionService {
         examResultService.calculateAndSaveResult(sessionId);
 
         ExamSessionResponse response = examSessionMapper.toResponse(session);
-        Long totalQuestions = matrixQuestionRepository.countByMatrixMatrixId(session.getMatrix().getMatrixId());
+        Long totalQuestions = matrixQuestionRepository.countByMatrixId(session.getMatrixId());
         response.setTotalQuestions(totalQuestions.intValue());
 
         return response;
@@ -225,12 +225,12 @@ public class ExamSessionServiceImpl implements ExamSessionService {
                 .orElseThrow(() -> new RuntimeException("Student not found"));
 
         List<ExamSession> sessions = examSessionRepository
-                .findByStudentStudentIdOrderByStartTimeDesc(student.getStudentId());
+                .findByStudentIdOrderByStartTimeDesc(student.getStudentId());
 
         return sessions.stream()
                 .map(session -> {
                     ExamSessionResponse response = examSessionMapper.toResponse(session);
-                    Long totalQuestions = matrixQuestionRepository.countByMatrixMatrixId(session.getMatrix().getMatrixId());
+                    Long totalQuestions = matrixQuestionRepository.countByMatrixId(session.getMatrixId());
                     response.setTotalQuestions(totalQuestions.intValue());
                     return response;
                 })

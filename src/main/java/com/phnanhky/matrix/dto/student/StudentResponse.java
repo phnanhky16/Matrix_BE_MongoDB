@@ -12,7 +12,7 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 @AllArgsConstructor
 public class StudentResponse {
-    private Integer studentId;
+    private String studentId;
     private String firstName;
     private String lastName;
     private String email;

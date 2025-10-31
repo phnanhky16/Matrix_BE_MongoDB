@@ -8,10 +8,10 @@ import java.util.Optional;
 
 public interface LessonService {
     List<LessonResponse> getAllLessons();
-    Optional<LessonResponse> getLessonById(Integer id);
-    List<LessonResponse> getLessonsByGradeId(Integer gradeId);
+    Optional<LessonResponse> getLessonById(String id);
+    List<LessonResponse> getLessonsByGradeId(String gradeId);
     List<LessonResponse> searchLessonsByTitle(String title);
     LessonResponse createLesson(LessonRequest request);
-    LessonResponse updateLesson(Integer id, LessonRequest request);
-    void deleteLesson(Integer id);
+    LessonResponse updateLesson(String id, LessonRequest request);
+    void deleteLesson(String id);
 }

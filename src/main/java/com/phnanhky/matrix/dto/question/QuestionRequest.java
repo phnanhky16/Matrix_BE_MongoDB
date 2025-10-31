@@ -10,9 +10,9 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class QuestionRequest {
-    private Integer lessonId;
-    private Integer questionTypeId;
-    private Integer levelId;
+    private String lessonId;
+    private String questionTypeId;
+    private String levelId;
     private String questionText;
     private String correctAnswer;
     private Double marks;

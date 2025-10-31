@@ -9,17 +9,17 @@ import org.mapstruct.MappingTarget;
 
 @Mapper(componentModel = "spring")
 public interface MatrixMapper {
-    @Mapping(target = "examId", source = "exam.examId")
-    @Mapping(target = "examName", source = "exam.examName")
+    @Mapping(target = "examName", ignore = true)
+    
     MatrixResponse toResponse(Matrix matrix);
     
-    @Mapping(target = "exam.examId", source = "examId")
+    
     @Mapping(target = "matrixId", ignore = true)
     @Mapping(target = "createdAt", ignore = true)
     @Mapping(target = "updatedAt", ignore = true)
     Matrix toEntity(MatrixRequest request);
     
-    @Mapping(target = "exam.examId", source = "examId")
+    
     @Mapping(target = "matrixId", ignore = true)
     @Mapping(target = "createdAt", ignore = true)
     @Mapping(target = "updatedAt", ignore = true)

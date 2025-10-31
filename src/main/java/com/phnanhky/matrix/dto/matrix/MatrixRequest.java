@@ -10,7 +10,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class MatrixRequest {
-    private Integer examId;
+    private String examId;
     private String matrixName;
     private String description;
     private Integer totalQuestions;

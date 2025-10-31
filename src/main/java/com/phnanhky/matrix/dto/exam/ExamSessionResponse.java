@@ -12,11 +12,11 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 @AllArgsConstructor
 public class ExamSessionResponse {
-    private Integer sessionId;
-    private Integer studentId;
-    private Integer examId;
+    private String sessionId;
+    private String studentId;
+    private String examId;
     private String examName;
-    private Integer matrixId;
+    private String matrixId;
     private String matrixName;
     private LocalDateTime startTime;
     private LocalDateTime endTime;

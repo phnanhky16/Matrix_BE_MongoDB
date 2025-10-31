@@ -23,7 +23,7 @@ public class SubjectController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<SubjectResponse> getSubjectById(@PathVariable Integer id) {
+    public ResponseEntity<SubjectResponse> getSubjectById(@PathVariable String id) {
         return subjectService.getSubjectById(id)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
@@ -50,7 +50,7 @@ public class SubjectController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<SubjectResponse> updateSubject(@PathVariable Integer id, @RequestBody SubjectRequest request) {
+    public ResponseEntity<SubjectResponse> updateSubject(@PathVariable String id, @RequestBody SubjectRequest request) {
         try {
             return ResponseEntity.ok(subjectService.updateSubject(id, request));
         } catch (RuntimeException e) {
@@ -59,7 +59,7 @@ public class SubjectController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteSubject(@PathVariable Integer id) {
+    public ResponseEntity<Void> deleteSubject(@PathVariable String id) {
         subjectService.deleteSubject(id);
         return ResponseEntity.noContent().build();
     }

@@ -6,11 +6,11 @@ import java.util.List;
 
 public interface ExamResultService {
     
-    ExamResultResponse calculateAndSaveResult(Integer sessionId);
+    ExamResultResponse calculateAndSaveResult(String sessionId);
     
     List<ExamResultResponse> getMyResults(String studentEmail);
     
-    ExamResultResponse getResultById(Integer resultId, String studentEmail);
+    ExamResultResponse getResultById(String resultId, String studentEmail);
     
-    ExamResultResponse getResultBySessionId(Integer sessionId, String studentEmail);
+    ExamResultResponse getResultBySessionId(String sessionId, String studentEmail);
 }

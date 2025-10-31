@@ -9,21 +9,21 @@ import org.mapstruct.MappingTarget;
 
 @Mapper(componentModel = "spring")
 public interface LessonMapper {
-    @Mapping(target = "gradeId", source = "grade.gradeId")
-    @Mapping(target = "gradeName", source = "grade.gradeName")
+    @Mapping(target = "gradeName", ignore = true)
+    
     LessonResponse toResponse(Lesson lesson);
     
-    @Mapping(target = "grade.gradeId", source = "gradeId")
+    
     @Mapping(target = "lessonId", ignore = true)
     @Mapping(target = "createdAt", ignore = true)
     @Mapping(target = "updatedAt", ignore = true)
-    @Mapping(target = "questions", ignore = true)
+    
     Lesson toEntity(LessonRequest request);
     
-    @Mapping(target = "grade.gradeId", source = "gradeId")
+    
     @Mapping(target = "lessonId", ignore = true)
     @Mapping(target = "createdAt", ignore = true)
     @Mapping(target = "updatedAt", ignore = true)
-    @Mapping(target = "questions", ignore = true)
+    
     void updateEntityFromRequest(LessonRequest request, @MappingTarget Lesson lesson);
 }

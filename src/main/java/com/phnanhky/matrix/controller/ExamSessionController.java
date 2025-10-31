@@ -46,7 +46,7 @@ public class ExamSessionController {
 
     @GetMapping("/{sessionId}")
     public ResponseEntity<ExamSessionResponse> getSessionById(
-            @PathVariable Integer sessionId,
+            @PathVariable String sessionId,
             Authentication authentication) {
         String studentEmail = authentication.getName();
         ExamSessionResponse response = examSessionService.getSessionById(sessionId, studentEmail);
@@ -55,7 +55,7 @@ public class ExamSessionController {
 
     @GetMapping("/{sessionId}/answers")
     public ResponseEntity<List<StudentAnswerResponse>> getSessionAnswers(
-            @PathVariable Integer sessionId,
+            @PathVariable String sessionId,
             Authentication authentication) {
         String studentEmail = authentication.getName();
         List<StudentAnswerResponse> responses = examSessionService.getSessionAnswers(sessionId, studentEmail);
@@ -64,7 +64,7 @@ public class ExamSessionController {
 
     @PostMapping("/{sessionId}/submit")
     public ResponseEntity<ExamSessionResponse> submitExam(
-            @PathVariable Integer sessionId,
+            @PathVariable String sessionId,
             Authentication authentication) {
         String studentEmail = authentication.getName();
         ExamSessionResponse response = examSessionService.submitExam(sessionId, studentEmail);

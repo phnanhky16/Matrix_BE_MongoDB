@@ -1,11 +1,18 @@
 package com.phnanhky.matrix.entity;
 
-import jakarta.persistence.*;
-import lombok.*;
-import org.hibernate.annotations.CreationTimestamp;
 import java.time.LocalDateTime;
 
-@Entity
+import org.springframework.data.annotation.CreatedDate;
+import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.mapping.Document;
+
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+@Document(collection = "options")
 @Getter
 @Setter
 @NoArgsConstructor
@@ -13,17 +20,14 @@ import java.time.LocalDateTime;
 @Builder
 public class Options {
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer optionId;
+    private String optionId;
 
-    @ManyToOne
-    @JoinColumn(name = "question_id")
-    private Question question;
+    private String questionId;  // Reference to Question
 
     private String optionText;
     private Boolean isCorrect;
     private Integer optionOrder;
 
-    @CreationTimestamp
+    @CreatedDate
     private LocalDateTime createdAt;
 }
